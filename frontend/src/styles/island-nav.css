@@ -1,0 +1,36 @@
+/* Floating capsule navbar: student and faculty pages only */
+.user-shell { min-height: 100vh; }
+.user-shell .page-content { padding-top: 32px; }
+.island-wrap { position: sticky; top: 12px; z-index: 40; padding: 12px 16px 0; }
+.island { position: relative; display: flex; align-items: center; gap: 12px; max-width: 1200px; height: 62px; margin: 0 auto; padding: 0 10px 0 18px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(34,97,19,.12); }
+.island__brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.island__tabs { display: flex; gap: 2px; margin: 0 auto; }
+.island__tab { display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.island__tab:hover { background: #edf6eb; color: #226113; }
+.island__tab.active { background: #2b7818; color: #fff; }
+.island__count { min-width: 18px; padding: 0 5px; border-radius: 99px; background: #d3edcd; color: #226113; font-size: 11px; line-height: 18px; text-align: center; }
+.island__actions { display: flex; align-items: center; gap: 6px; }
+.island__icon, .island__avatar { display: inline-grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #226113; }
+.island__icon:hover, .island__avatar:hover { background: #edf6eb; }
+.island__report { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #226113; color: #fff; font-size: 13px; font-weight: 700; }
+.island__report:hover { background: #2b7818; }
+.island__menu { display: none; }
+.island__panel { position: absolute; top: calc(100% + 8px); right: 0; display: grid; gap: 2px; min-width: 220px; padding: 8px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 18px 45px rgba(34,97,19,.16); }
+.island__panel :is(a, button) { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 12px; background: none; font-size: 13px; font-weight: 600; text-align: left; }
+.island__panel :is(a, button):hover { background: #edf6eb; }
+.island__panel .island__tab.active { background: #2b7818; color: #fff; }
+.island__panel p { display: grid; gap: 3px; padding: 8px 12px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.island__panel small { color: var(--muted); }
+.island__panel--tabs { left: 0; }
+@media (max-width: 1240px) { .island__tabs svg { display: none; } }
+@media (max-width: 1023px) {
+  .island { padding-left: 8px; gap: 6px; }
+  .island__tabs { display: none; }
+  .island__menu { display: inline-grid; }
+  .island__actions { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .island-wrap { padding-inline: 10px; }
+  .island__brand > span, .island__report span { display: none; }
+  .island__report { width: 40px; padding: 0; justify-content: center; }
+}
